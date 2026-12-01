@@ -5,8 +5,8 @@ import java.io.File
 import java.math.BigDecimal
 import java.math.BigInteger
 import java.math.MathContext
-import java.security.MessageDigest
 import java.util.*
+import kotlin.collections.HashMap
 
 fun readLines(): List<String> {
     val (year, day) = getYearAndDay()
@@ -158,6 +158,16 @@ fun count(text: String, matches: String, range: IntRange): Int {
     return count
 }
 
+
+fun frequency(input: List<String>): HashMap<Int, Int> {
+    val numbers = HashMap<Int, Int>()
+    for (line in input) {
+        val number = line.toInt()
+        val count = 1 + numbers.getOrDefault(number, 0)
+        numbers[number] = count
+    }
+    return numbers
+}
 
 fun isLowerCase(text: String): Boolean {
     for (c in text) {
