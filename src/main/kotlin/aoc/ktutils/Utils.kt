@@ -169,6 +169,14 @@ fun frequency(input: List<String>): HashMap<Int, Int> {
     return numbers
 }
 
+fun frequency(input: String): HashMap<Char, Int> {
+    val numbers = HashMap<Char, Int>()
+    for (c in input.toCharArray()) {
+        numbers[c] = 1 + numbers.getOrDefault(c, 0)
+    }
+    return numbers
+}
+
 fun isLowerCase(text: String): Boolean {
     for (c in text) {
         if (c.toInt() < 'a'.toInt() || c.toInt() > 'z'.toInt()) {
