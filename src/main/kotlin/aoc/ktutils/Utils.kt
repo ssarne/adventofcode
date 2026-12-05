@@ -226,6 +226,18 @@ fun hexToBinary0Padded(input: String): String {
     return res
 }
 
+fun decimalToOctal(decimal: Int): Int {
+    if (decimal == 0)
+        return 0
+    var octal = ""
+    var num = decimal
+    while (num > 0) {
+        octal = (num % 8).toString() + octal
+        num /= 8
+    }
+    return octal.toInt()
+}
+
 fun getMinMaxOccurence(text: String): Pair<Int, Int> {
     val counts = HashMap<Char, Int>()
     var min = Int.MAX_VALUE
